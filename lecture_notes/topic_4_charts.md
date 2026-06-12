@@ -4,7 +4,7 @@
 Raw numbers are hard to read. Charts help users identify trends (e.g., Is the greenhouse getting hotter over the last hour?).
 
 ## Using fl_chart
-`fl_chart` is a powerful library for Flutter. To create a line chart, we need a list of `FlSpot` objects, which represent (x, y) coordinates.
+`fl_chart` is a powerful library for Flutter. To draw a line chart, we need a list of `FlSpot` objects, which represent (x, y) coordinates.
 
 ```dart
 LineChart(

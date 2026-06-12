@@ -11,7 +11,7 @@ class RuleProvider with ChangeNotifier {
   final Map<String, List<AutomationRule>> _rules = {};
   final ValueNotifier<String?> lastExecutionMessage = ValueNotifier(null);
 
-  /// Creates a RuleProvider and loads rules for each zone from storage.
+  /// Starts a RuleProvider and loads rules for each zone from storage.
   /// Also subscribes to sensor updates to evaluate active rules.
   RuleProvider(SensorProvider sensorProvider) {
     // Initialize rules for all zones
@@ -154,7 +154,7 @@ class RuleProvider with ChangeNotifier {
         break;
     }
 
-    // Create notification message
+    // Generate notification message
     final message =
         '${rule.target.name.toUpperCase()} ${rule.condition.name}: $sensorValue - $actionName';
 

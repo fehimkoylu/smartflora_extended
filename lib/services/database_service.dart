@@ -30,14 +30,14 @@ class DatabaseService {
     return _database!;
   }
 
-  /// Opens the local SQLite database and creates it if necessary.
+  /// Opens the local SQLite database and initializes it if necessary.
   Future<Database> _initDatabase() async {
     String path = join(await getDatabasesPath(), 'smart_flora.db');
-    return await openDatabase(path, version: 1, onCreate: _onCreate);
+    return await openDatabase(path, version: 1, onCreate: _onInit);
   }
 
-  /// Creates the required database tables during initial database setup.
-  Future<void> _onCreate(Database db, int version) async {
+  /// Initializes the required database tables during initial database setup.
+  Future<void> _onInit(Database db, int version) async {
     await db.execute('''
       CREATE TABLE sensor_logs(
         id INTEGER PRIMARY KEY AUTOINCREMENT,

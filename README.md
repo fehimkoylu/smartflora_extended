@@ -35,7 +35,7 @@ Smart Flora Dashboard simulates a real-time greenhouse environment with three pl
 - Visual status indicators (Running / Idle)
 
 ### Automation Rule Engine
-- Create custom rules: **IF** [target sensor] [condition] [threshold] **THEN** [action]
+- Define custom rules: **IF** [target sensor] [condition] [threshold] **THEN** [action]
 - Supported targets: Temperature, Humidity, Light
 - Supported conditions: Less Than, Greater Than
 - Supported actions: Start/Stop Pump, Start/Stop Fan
@@ -191,9 +191,9 @@ Stream<SensorData> getSensorStream(String zoneId) async* {
 
 Edge computing applications need local storage when network connectivity is unreliable. SQLite provides reliable on-device persistence.
 
-**Database lifecycle**: Open (`openDatabase` + `path`), Migrate (`onCreate` for table creation), CRUD operations.
+**Database lifecycle**: Open (`openDatabase` + `path`), Migrate (`onInit` for table initialization), CRUD operations.
 
-Three tables created on initialization:
+Three tables defined on initialization:
 
 | Table | Purpose |
 |-------|---------|
@@ -207,7 +207,7 @@ Best practice: Limit log size (e.g., 1000 entries) to prevent excessive storage 
 
 Raw numbers are difficult to interpret at a glance; charts reveal trends — for example, a greenhouse gradually getting hotter over time.
 
-**Implementation with fl_chart**: Create `FlSpot(x, y)` objects for data points, render with `LineChart`, `LineChartData`, and `LineChartBarData`:
+**Implementation with fl_chart**: Add `FlSpot(x, y)` objects for data points, render with `LineChart`, `LineChartData`, and `LineChartBarData`:
 
 ```dart
 LineChart(LineChartData(

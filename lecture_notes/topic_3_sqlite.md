@@ -5,7 +5,7 @@ In Edge Computing, devices often need to store data locally if the internet conn
 
 ## Database Lifecycle
 1.  **Open:** Using `openDatabase` and specifying a path.
-2.  **Migrate:** The `onCreate` callback handles table creation when the app first runs.
+2.  **Migrate:** The `onInit` callback handles table initialization when the app first runs.
 3.  **CRUD Operations:** Create, Read, Update, Delete.
 
 ## Implementation Details
@@ -14,7 +14,7 @@ We store two types of data:
 -   **Automation Rules:** User-defined configurations that must persist between app restarts.
 
 ```dart
-Future<void> _onCreate(Database db, int version) async {
+Future<void> _onInit(Database db, int version) async {
   await db.execute('CREATE TABLE sensor_logs(...)');
   await db.execute('CREATE TABLE automation_rules(...)');
 }
